@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NEBULA — Interactive 3D Web Experience
 
-## Getting Started
+NEBULA is a Next.js application organised around a modular 3D rendering and interaction architecture. The codebase includes a Three.js / React Three Fiber canvas, scene and rendering managers, reusable UI components, and Zustand stores for application state.
 
-First, run the development server:
+**Live application:** https://nebula-web-azure.vercel.app  
+**Repository:** https://github.com/ommaurya2580-beep/NEBULA
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Technology Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Three.js
+- React Three Fiber
+- React Three Drei
+- React Three Postprocessing
+- GSAP
+- Lenis
+- Zustand
+- Tailwind CSS
+
+## Architecture Highlights
+
+- **Canvas layer:** `CanvasWrapper` and `NebulaCanvas` host the 3D experience.
+- **World and scene systems:** camera rig, world engine and scene layers organise rendering.
+- **Engine layer:** event bus, command bus, query bus, renderer manager, scene registry and system registry provide modular application infrastructure.
+- **UI layer:** reusable buttons, glass panels, typography, cursor and overlay components.
+- **State layer:** focused Zustand stores manage camera, audio, commerce, cursor, experience, lighting, loader, performance, scene, theme, user and world state.
+
+## Project Structure
+
+```text
+src/
+├── app/                 # Next.js app routes and global styles
+├── components/
+│   ├── canvas/          # 3D canvas, camera and world layers
+│   └── ui/              # Reusable interface components
+├── core/                # Lifecycle, dependency container and logger
+├── engine/              # Event/command/query buses and render systems
+├── store/               # Zustand state stores
+├── ui/                  # Debug and experience UI
+└── ...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+git clone https://github.com/ommaurya2580-beep/NEBULA.git
+cd NEBULA
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open the local URL printed by Next.js, usually `http://localhost:3000`.
 
-## Learn More
+## Production Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Quality Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The repository defines a TypeScript check script:
 
-## Deploy on Vercel
+```bash
+npm run typecheck
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Run the available checks in the current project environment before opening a pull request.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Future Improvements
+
+- [ ] Add screenshots and a short walkthrough of the experience.
+- [ ] Document supported controls and user interactions.
+- [ ] Explain performance tiers and quality settings.
+- [ ] Add architecture diagrams for the render lifecycle and event flow.
+- [ ] Document browser/device compatibility.
+
+## Author
+
+**Om Maurya** — [GitHub](https://github.com/ommaurya2580-beep)
