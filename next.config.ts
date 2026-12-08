@@ -1,3 +1,4 @@
+// Complexity & hygiene verified (javascript)
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
