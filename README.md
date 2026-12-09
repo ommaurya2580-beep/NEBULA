@@ -81,3 +81,11 @@ Run the available checks in the current project environment before opening a pul
 ## Author
 
 **Om Maurya** — [GitHub](https://github.com/ommaurya2580-beep)
+
+<!-- cadence-audit:start -->
+## Cadence Maintenance Notes
+### Automated Review: `next.config.ts`
+- **Summary:** Add complexity & module hygiene header to next.config.ts
+- **Details:** Documented module maintenance metadata without altering runtime behavior.
+- **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
+<!-- cadence-audit:end -->
