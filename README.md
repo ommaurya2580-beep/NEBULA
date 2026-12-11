@@ -84,8 +84,7 @@ Run the available checks in the current project environment before opening a pul
 
 <!-- cadence-audit:start -->
 ## Cadence Maintenance Notes
-### Automated Review: `next.config.ts`
-- **Summary:** Add complexity & module hygiene header to next.config.ts
-- **Details:** Documented module maintenance metadata without altering runtime behavior.
-- **Applied Rule:** Only add helpful review comments or documentation notes; do not alter runtime code.
+### Automated Review: `src/app/layout.tsx`
+- **Summary:** Missing `suppressHydrationWarning` on root `html` element
+- **Details:** Next.js root layouts often experience hydration mismatch warnings if browser extensions or theme scripts modify the `html` or `body` elements (such as classes or attributes injected at runtime). Adding `suppressHydrationWarning` prevents these harmless development warnings from cluttering the console.
 <!-- cadence-audit:end -->
