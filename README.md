@@ -85,10 +85,10 @@ Run the available checks in the current project environment before opening a pul
 <!-- cadence-audit:start -->
 ## Cadence Maintenance Notes
 ### Automated Review: `next.config.ts`
-- **Summary:** Missing critical Next.js configuration for production environment
-- **Details:** The configuration file is essentially empty. For a production Next.js application, critical security and performance settings like `images` (for proper image optimization), `headers` (for security headers), and proper `output` settings are missing. Additionally, the commented lines at the top are unnecessary code hygiene issues.
+- **Summary:** Empty NextConfig object export lacks production optimizations and security headers.
+- **Details:** Exporting an empty configuration object misses out on essential Next.js performance and security practices like powering down the x-powered-by header, enabling strict mode, or configuring trailing slashes.
 
 ### Automated Review: `src/app/layout.tsx`
-- **Summary:** Converted class-less body wrapper to force a specific stacking context to prevent z-index conflicts between UI overlays and the canvas, and added missing aria-hidden for a11y on decorative elements.
-- **Details:** Canvas and UI Overlay layers require explicit z-index isolation or documented stack rules. Current implementation risks UI elements hiding behind canvas or vice versa depending on browser defaults. `overflow-hidden` on body without fixed dimensions can clip content erratically on mobile browsers.
+- **Summary:** Missing `suppressHydrationWarning` on `<html>` element in Next.js RootLayout
+- **Details:** When using custom themes, browser extensions, or styles that might modify the DOM attributes of the `<html>` or `<body>` before hydration (such as dark mode scripts or cursor extensions), Next.js will throw a hydration mismatch warning. Adding `suppressHydrationWarning` prevents these benign warnings.
 <!-- cadence-audit:end -->
