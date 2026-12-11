@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing viewport meta tag metadata definition
-// Why: The 'metadata' export is incomplete. It lacks the 'viewport' property (or 'viewport' export if using Next.js App Router standards). Without this, Next.js may not correctly set the viewport meta tag for mobile responsiveness, leading to blurry rendering or incorrect layout scaling on mobile devices.
+// [Cadence Suggestion] Missing viewport metadata definition causes improper mobile rendering in Next.js App Router.
+// Why: The `metadata` object lacks the `viewport` property. In Next.js App Router, the `viewport` export should be defined separately or included as part of the `metadata` object to ensure correct handling of the viewport meta tag for mobile devices. Without it, mobile browsers may not scale the page correctly, leading to blurry or stretched content.
 import type { Metadata } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
