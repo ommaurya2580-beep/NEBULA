@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing viewport metadata definition causes improper mobile rendering in Next.js App Router.
-// Why: The `metadata` object lacks the `viewport` property. In Next.js App Router, the `viewport` export should be defined separately or included as part of the `metadata` object to ensure correct handling of the viewport meta tag for mobile devices. Without it, mobile browsers may not scale the page correctly, leading to blurry or stretched content.
+// [Cadence Suggestion] Missing viewport export causes improper mobile rendering and accessibility issues.
+// Why: In Next.js App Router, the `viewport` meta tag must be defined via a dedicated `viewport` export. Embedding `themeColor` or `width`/`height` in the `metadata` object is deprecated and often ignored by the compiler for viewport-specific attributes. Without an explicit `viewport` export (e.g., `width=device-width`), mobile devices will not scale the page correctly, resulting in blurry or stretched UI elements, which is a critical rendering bug for interactive experiences like 'PROJECT NEBULA'.
 import type { Metadata } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
