@@ -1,5 +1,5 @@
-// [Cadence Suggestion] The configuration file lacks any documentation for the exported Next.js config object.
-// Why: Without documentation, future maintainers cannot quickly understand the purpose of the config or any custom options that might be added later. This increases onboarding time and the risk of misconfiguring the application.
+// [Cadence Suggestion] Missing JSDoc documentation for the exported Next.js configuration object.
+// Why: Without JSDoc comments describing the NextConfig object, future maintainers lack context on custom options or architectural decisions, increasing onboarding time and the risk of misconfiguration.
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
