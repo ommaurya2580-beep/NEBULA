@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing `viewport` export for Next.js 14+ compliance
-// Why: Next.js 14+ deprecates viewport-related properties inside the `metadata` export. As noted in the codebase's own comment, these should be exported as a separate `viewport` object to ensure proper mobile rendering and theme configuration.
+// [Cadence Suggestion] Export separate viewport configuration for Next.js 14+ compliance
+// Why: Next.js 14+ has deprecated viewport and theme-color related properties within the `metadata` export. They must now be exported via a dedicated `viewport` object to guarantee correct mobile scaling and layout behavior.
 import type { Metadata } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
