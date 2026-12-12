@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Export viewport configuration separately in Next.js App Router root layout
-// Why: Next.js 14+ deprecates viewport/theme-color properties inside the `metadata` export. They should be exported as a separate `viewport` object to ensure correct mobile scaling and theme color rendering.
+// [Cadence Suggestion] Missing `viewport` export for Next.js 14+ compliance
+// Why: Next.js 14+ deprecates viewport-related properties inside the `metadata` export. As noted in the codebase's own comment, these should be exported as a separate `viewport` object to ensure proper mobile rendering and theme configuration.
 import type { Metadata } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
