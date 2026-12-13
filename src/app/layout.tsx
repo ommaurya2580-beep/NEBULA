@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing `viewport` export required for Next.js 14+ compliance. Mobile browsers default to a zoomable viewport if `viewport` is not explicitly set via a separate export, causing bad UX on responsive canvas applications.
-// Why: In Next.js 14, `viewport` properties (like width, initialScale, etc.) were moved from `metadata` to a standalone `viewport` export. The provided code only exports `metadata` but lacks the `viewport` export. This results in the browser using its default viewport settings (often allowing user scaling/zooming), which is typically undesirable for interactive canvas experiences that require precise 1:1 pixel mapping or specific mobile scaling behaviors. Furthermore, without `initialScale: 1, userScalable: false`, mobile users may experience broken layouts or unintended pinch-zoom interactions with the CanvasWrapper and CustomCursor components.
+// [Cadence Suggestion] Missing `viewport` export causing default mobile zooming behavior in Next.js 14+.
+// Why: In Next.js 14 and later, viewport configuration must be exported separately from metadata. Without an explicit `viewport` export setting `userScalable: false` and `initialScale: 1`, mobile browsers will allow pinch-to-zoom by default. This causes critical UI/UX issues for interactive canvas applications that require precise pointer-to-pixel mapping, as user zooming desynchronizes the visual canvas from touch input coordinates.
 import type { Metadata } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
