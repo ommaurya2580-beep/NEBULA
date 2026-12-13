@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing viewport export causing default mobile zooming behavior in Next.js 14+.
-// Why: In Next.js 14 and later, viewport configuration must be exported separately from metadata. Without an explicit `viewport` export, mobile browsers allow pinch-to-zoom by default. This causes UI/UX issues for interactive canvas applications where user zooming desynchronizes visual canvas from touch input coordinates.
+// [Cadence Suggestion] Missing viewport export in Next.js 14+ layout causes default pinch-to-zoom behavior.
+// Why: Next.js 14 requires an explicit `viewport` export to control mobile browser behaviors like `user-scalable` and `initial-scale`. Without it, interactive canvas applications suffer from coordinate desynchronization when users zoom.
 import type { Metadata } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
