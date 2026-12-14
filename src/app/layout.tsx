@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing viewport export in Next.js 14+ layout causes default pinch-to-zoom behavior.
-// Why: Next.js 14 requires an explicit `viewport` export to control mobile browser behaviors like `user-scalable` and `initial-scale`. Without it, interactive canvas applications suffer from coordinate desynchronization when users zoom.
+// [Cadence Suggestion] Missing `viewport` export triggers Next.js 14+ console warnings and results in default pinch-to-zoom behavior, causing coordinate desynchronization issues in interactive canvas applications.
+// Why: Next.js 14+ requires an explicit `viewport` export to manage mobile browser behaviors such as `user-scalable` and `initial-scale`. As indicated by the code comment, the absence of this export allows the default pinch-to-zoom functionality to remain active. In an interactive canvas application, this leads to a mismatch between CSS pixels and logical pixels when a user zooms, breaking the interaction mapping.
 import type { Metadata } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
