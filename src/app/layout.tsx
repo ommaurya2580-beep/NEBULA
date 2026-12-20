@@ -1,3 +1,5 @@
+// [Cadence Suggestion] The `metadata` export is missing the `OpenGraph` and `Twitter` fields, which are critical for a 'premium' platform's social media promotion and SEO.
+// Why: For an application described as a 'premium interactive real-time experience', missing social card metadata (og:title, og:description, og:image) results in poor shareability on platforms like X, LinkedIn, and Discord. This is a critical oversight for a top-level layout in a modern Next.js application.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
