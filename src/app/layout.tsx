@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Add OpenGraph and Twitter metadata configuration to root layout
-// Why: The application lacks social sharing metadata (og:title, og:description, og:image, and twitter cards), which negatively impacts its shareability and presentation on platforms like X, LinkedIn, and Discord.
+// [Cadence Suggestion] add missing open graph and twitter card metadata
+// Why: The root layout is missing critical social sharing metadata (OpenGraph and Twitter). Without these, when the application is shared on platforms like LinkedIn, X (Twitter), or Discord, it will not generate a rich preview card with a title, description, and image, negatively impacting shareability and brand presentation.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
