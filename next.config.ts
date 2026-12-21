@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Removed redundant JSDoc type annotation to clean up TypeScript file.
-// Why: The file is a TypeScript module (`.ts`) that already imports the `NextConfig` type and explicitly annotates the `nextConfig` constant. The JSDoc `@type` block is redundant syntax for JavaScript type-checking, adds visual noise, and is unnecessary in a fully typed TS context, potentially confusing developers regarding the source of truth for types.
+// [Cadence Suggestion] The configuration object is completely empty despite claiming to define 'config options here', causing the application to run with default settings which may not align with production requirements.
+// Why: The code contains a placeholder comment `/* config options here */` but no actual configuration. In a production context, this means critical settings like optimization, headers, or experimental features are undefined, leading to unexpected behavior or performance issues that are hard to trace back to this trivial file.
 import type { NextConfig } from "next";
 
 /**
