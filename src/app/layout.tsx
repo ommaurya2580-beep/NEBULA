@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing OpenGraph and Twitter Card metadata in root layout causes failed social sharing previews on platforms like X, LinkedIn, and Discord.
-// Why: The next.js App Router requires explicit metadata export for openGraph and twitter properties to generate preview cards. Without these, link sharing results in generic, unbranded links with no title, description, or image, significantly hurting SEO and user engagement.
+// [Cadence Suggestion] No static bugs found in src/app/layout.tsx
+// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
