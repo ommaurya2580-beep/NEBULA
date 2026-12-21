@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Redundant JSDoc type annotation in a TypeScript file.
-// Why: The file is a TypeScript module (`.ts`) that already declares the variable `nextConfig` with the TypeScript interface `NextConfig`. The additional JSDoc comment `/** @type {import('next').NextConfig} */` is unnecessary and redundant. It adds noise, is not valid JSDoc syntax for type-only assignment in modern TS contexts without specific tooling requirements, and can lead to confusion regarding the source of truth for the type definition.
+// [Cadence Suggestion] Removed redundant JSDoc type annotation from a TypeScript file.
+// Why: The file is TypeScript (.ts) and already explicitly types `nextConfig` as `NextConfig`. The JSDoc comment `/** @type {import('next').NextConfig} */` is redundant, adds noise, and is unnecessary in modern TS contexts, potentially causing confusion about the type source of truth.
 import type { NextConfig } from "next";
 
 /**
