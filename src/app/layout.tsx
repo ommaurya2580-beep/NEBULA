@@ -1,5 +1,5 @@
-// [Cadence Suggestion] No static bugs found in src/app/layout.tsx
-// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
+// [Cadence Suggestion] Missing `suppressHydrationWarning` on the `<html>` tag causes hydration mismatches when dynamic classes or attributes are applied by client-side scripts or CSS-in-JS libraries before the first paint, as is common with canvas-based or interactive layouts.
+// Why: The `RootLayout` renders a static `<html>` tag without `suppressHydrationWarning`. Since the layout imports `CanvasWrapper` and `CustomCursor`, it is highly likely that client-side effects modify the DOM (e.g., adding classes for theme detection, color scheme, or GPU acceleration flags) immediately upon hydration. Without suppressing the warning, React will log hydration mismatch errors in the console and potentially cause visual flickering or broken interactions in production. Adding `suppressHydrationWarning` is the standard Next.js mitigation for static SSR tags that receive dynamic client-side updates.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
