@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing critical production configuration (headers and image optimization) and redundant JSDoc type annotation in TypeScript file.
-// Why: The config object is empty, omitting essential security headers (CSP, X-Frame-Options) and image optimization defaults required for production stability. Additionally, using JSDoc `@type` annotations in a TypeScript file is non-standard and redundant; the type is already enforced by the `NextConfig` interface.
+// [Cadence Suggestion] Missing critical production security headers and redundant JSDoc type annotation.
+// Why: The configuration is devoid of essential security headers such as Content Security Policy (CSP) and X-Frame-Options, which are critical for production security. Additionally, the `@type` JSDoc comment is redundant in a TypeScript file where the type is explicitly inferred and enforced by the `NextConfig` interface, creating unnecessary technical debt.
 import type { NextConfig } from "next";
 
 /**
