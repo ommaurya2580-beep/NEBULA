@@ -1,5 +1,5 @@
-// [Cadence Suggestion] The configuration object is completely empty despite claiming to define 'config options here', causing the application to run with default settings which may not align with production requirements.
-// Why: The code contains a placeholder comment `/* config options here */` but no actual configuration. In a production context, this means critical settings like optimization, headers, or experimental features are undefined, leading to unexpected behavior or performance issues that are hard to trace back to this trivial file.
+// [Cadence Suggestion] Missing critical production configuration (headers and image optimization) and redundant JSDoc type annotation in TypeScript file.
+// Why: The config object is empty, omitting essential security headers (CSP, X-Frame-Options) and image optimization defaults required for production stability. Additionally, using JSDoc `@type` annotations in a TypeScript file is non-standard and redundant; the type is already enforced by the `NextConfig` interface.
 import type { NextConfig } from "next";
 
 /**
