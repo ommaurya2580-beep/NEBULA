@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing suppressHydrationWarning on <html> tag causing potential hydration mismatch errors.
-// Why: The application imports client-side components like CanvasWrapper and CustomCursor which may modify DOM attributes on initialization. Since the <html> tag is rendered statically on the server, React will detect a mismatch between server-rendered HTML and client-hydrated DOM, resulting in console warnings and potential visual flickering. Adding suppressHydrationWarning to the <html> tag prevents this issue.
+// [Cadence Suggestion] Add suppressHydrationWarning to html tag
+// Why: The application includes client-side components like CanvasWrapper and CustomCursor that modify DOM attributes upon initialization, which can trigger React hydration mismatch warnings if the server-rendered HTML doesn't match the initial client render.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
