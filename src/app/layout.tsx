@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing suppressHydrationWarning on <html> tag causes production hydration mismatch errors
-// Why: CanvasWrapper and CustomCursor components perform client-side DOM manipulation and use browser-specific APIs during initialization, but the <html> tag lacks the suppressHydrationWarning prop. This discrepancy between the code comment's intent and actual implementation causes React to log hydration mismatch warnings in production, masking real bugs and degrading developer experience.
+// [Cadence Suggestion] Add suppressHydrationWarning to html tag
+// Why: Components like CanvasWrapper and CustomCursor perform client-side manipulations or inject attributes that cause React hydration mismatches if the html tag lacks suppressHydrationWarning.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
