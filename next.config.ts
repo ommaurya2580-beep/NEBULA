@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Removed redundant JSDoc type annotation that conflicts with explicit TypeScript typing.
-// Why: The file extension is `.ts` and the constant `nextConfig` is explicitly typed with `const nextConfig: NextConfig`. The JSDoc `@type {import('next').NextConfig}` is redundant, confusing, and technically incorrect for a TypeScript file, potentially causing linter warnings or misunderstanding of the type source.
+// [Cadence Suggestion] Redundant and conflicting JSDoc annotation for a TypeScript file
+// Why: The JSDoc comment `@type {import('next').NextConfig}` is redundant because the variable is already explicitly typed with `const nextConfig: NextConfig`. In a `.ts` file, using JSDoc for typing is non-standard and can cause conflicts or confusion for linters and IDEs.
 import type { NextConfig } from "next";
 
 /**
