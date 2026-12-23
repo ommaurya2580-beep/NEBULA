@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Added suppressHydrationWarning to html tag
-// Why: The layout includes client-side components (CanvasWrapper, CustomCursor) that may modify DOM attributes or rely on browser-specific APIs during initialization. Without suppressHydrationWarning on the root <html> tag, these interactions can trigger React hydration mismatch warnings in the console, which are noisy and can mask genuine errors. Adding this prop suppresses these specific warnings for the root element.
+// [Cadence Suggestion] Missing suppressHydrationWarning on root html tag despite client-side DOM manipulation by CanvasWrapper and CustomCursor.
+// Why: The code comment explicitly states that 'suppressHydrationWarning' was added to suppress hydration mismatch warnings caused by client-side components (CanvasWrapper, CustomCursor) modifying the DOM or using browser-specific APIs during initialization. However, the actual <html> JSX tag in the 'RootLayout' component does not include the 'suppressHydrationWarning' prop. This discrepancy leads to React logging hydration mismatch errors in the production console, which can mask genuine bugs and degrade developer experience.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
