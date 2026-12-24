@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Remove redundant JSDoc type annotation to prevent conflicts with explicit TypeScript typing.
-// Why: The file uses a TypeScript (.ts) extension and explicitly types `nextConfig` with `: NextConfig`, making the preceding JSDoc `@type` comment entirely redundant and potentially confusing.
+// [Cadence Suggestion] remove redundant or conflicting jsdoc in next-config-ts
+// Why: The file uses explicit TypeScript typing (NextConfig) and a .ts extension, so the JSDoc @type annotation is redundant and can confuse tools/developers.
 import type { NextConfig } from "next";
 
 /**
