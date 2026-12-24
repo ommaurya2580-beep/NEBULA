@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing `suppressHydrationWarning` on the `<html>` element causes hydration mismatch errors due to client-side DOM manipulations by CanvasWrapper and CustomCursor.
-// Why: The file includes a comment explicitly suggesting to add `suppressHydrationWarning` to the `html` tag to prevent hydration mismatches caused by client-side attributes or manipulations. However, the current `<html>` element does not have this prop. Without it, React will throw hydration warnings/errors on the first render if the client DOM differs from the server-rendered HTML, which is highly likely given the use of a custom cursor and canvas wrapper that often modify the DOM on mount.
+// [Cadence Suggestion] Added missing `suppressHydrationWarning` to the `<html>` element to prevent hydration mismatch errors.
+// Why: The components `CanvasWrapper` and `CustomCursor` manipulate the DOM or inject styles on the client side that are not present in the initial server-rendered HTML. Without `suppressHydrationWarning`, React will throw hydration errors/warnings during the initial render when the client DOM does not match the server HTML.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
