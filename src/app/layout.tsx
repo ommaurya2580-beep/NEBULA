@@ -1,5 +1,5 @@
-// [Cadence Suggestion] The `<html>` element in a Next.js App Router root layout is missing the dynamic `className` support or specific metadata required for consistent styling if global CSS relies on data attributes, but more critically, the provided code snippet includes a comment suggesting `suppressHydrationWarning` was added, yet the actual code does NOT include it. This mismatch between the diagnostic/comment and the implementation leads to hydration errors as described in the comment.
-// Why: The comment explicitly states that `suppressHydrationWarning` was added to prevent hydration mismatches caused by `CanvasWrapper` and `CustomCursor`. However, the actual JSX for the `<html>` tag does not include `suppressHydrationWarning`. This will result in the hydration errors the comment claims to fix.
+// [Cadence Suggestion] The <html> tag is missing the suppressHydrationWarning attribute, contradicting the diagnostic comment and causing React hydration errors due to dynamic client-side interactions with CanvasWrapper and CustomCursor.
+// Why: The code includes comments referencing hydration issues and implying suppressHydrationWarning was added, but the actual JSX implementation for the <html> element lacks the prop. This discrepancy leads to hydration mismatches in Next.js App Router when client-side components (like Canvas/Cursor) modify the DOM before hydration completes.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
