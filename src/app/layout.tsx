@@ -1,5 +1,5 @@
-// [Cadence Suggestion] The <html> tag is missing the suppressHydrationWarning attribute, contradicting the diagnostic comment and causing React hydration errors due to dynamic client-side interactions with CanvasWrapper and CustomCursor.
-// Why: The code includes comments referencing hydration issues and implying suppressHydrationWarning was added, but the actual JSX implementation for the <html> element lacks the prop. This discrepancy leads to hydration mismatches in Next.js App Router when client-side components (like Canvas/Cursor) modify the DOM before hydration completes.
+// [Cadence Suggestion] Missing suppressHydrationWarning on <html> tag despite dynamic client-side components (CanvasWrapper, CustomCursor) which cause DOM mutations during hydration, leading to React hydration errors in Next.js App Router.
+// Why: The layout renders client-side interactive components (CanvasWrapper, CustomCursor) that likely modify the DOM (e.g., cursor hiding, canvas initialization) before or during hydration. Next.js App Router requires `suppressHydrationWarning` on the `<html>` or `<body>` tag when such dynamic client-side interactions occur to prevent hydration mismatch errors. The existing comment in the file even hints at this contradiction, confirming the missing prop is a bug.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
