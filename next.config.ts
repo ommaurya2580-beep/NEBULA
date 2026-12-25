@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Remove redundant JSDoc type annotation to prevent type inconsistency.
-// Why: The explicit TypeScript type annotation `: NextConfig` already handles typing. The JSDoc block is unnecessary noise and creates a maintenance risk where the JSDoc type and the TS type could diverge.
+// [Cadence Suggestion] Redundant JSDoc comment for `NextConfig` type
+// Why: The JSDoc block `@type {import('next').NextConfig}` is redundant because the variable is already explicitly annotated with `: NextConfig`. This creates unnecessary noise and a potential maintenance risk where the JSDoc annotation and the TypeScript annotation could diverge if one is updated and the other is not.
 import type { NextConfig } from "next";
 
 /**
