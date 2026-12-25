@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing `suppressHydrationWarning` on `<html>` tag and unclosed comment in JSX.
-// Why: The `<html>` tag lacks `suppressHydrationWarning`, which is critical when client-side components like `CanvasWrapper` and `CustomCursor` mutate the DOM during hydration, potentially causing React hydration mismatch errors. Additionally, the JSX comment `{/* UI Overlay */}` is present, but if any other component or code inadvertently breaks the order, it's safe. However, the primary concrete bug is the missing hydration warning suppression.
+// [Cadence Suggestion] Missing suppressHydrationWarning on <html> tag causing potential hydration mismatches with global UI components.
+// Why: The <html> tag is missing the suppressHydrationWarning attribute. Since the layout includes global interactive components like CanvasWrapper and CustomCursor which may modify the DOM or interact with the window on the client side before hydration completes, this can trigger React hydration errors. Adding this flag is a standard practice in Next.js App Router for root layouts with global UI enhancements.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
