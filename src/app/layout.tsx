@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing suppressHydrationWarning on the <html> element causes React hydration warnings/errors when client-side components like CanvasWrapper or CustomCursor mutate the DOM attributes.
-// Why: Client-side enhancements often modify the document element (e.g., adding classes like 'cursor-none' or toggling states) before or during hydration. Since the server-rendered HTML differs from the initial client state due to these direct DOM manipulations, Next.js App Router triggers hydration mismatch warnings. Suppressing the warning on the root <html> tag resolves this specific class of hydration issues without masking other react-driven mismatches.
+// [Cadence Suggestion] Missing suppressHydrationWarning on html element
+// Why: Client-side components like CustomCursor may modify the root html element's classes or attributes before hydration completes, causing a mismatch between server-rendered HTML and client state. Adding suppressHydrationWarning to the <html> tag prevents React hydration warnings for this expected DOM manipulation pattern without masking other hydration issues.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
