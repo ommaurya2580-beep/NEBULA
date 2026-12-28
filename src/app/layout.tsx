@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing suppressHydrationWarning attribute on the <html> tag causes hydration mismatch errors when client-side components modify root attributes.
-// Why: The file imports components like CustomCanvas or OverlayManager that typically manipulate the document root's classes or attributes (e.g., class lists for dark mode or cursor variants). During Next.js hydration, if the client-side DOM state differs even slightly from the server-rendered HTML, React throws hydration mismatch warnings. Because <CustomCursor /> and other UI overlays are global and modify root styles, adding suppressHydrationWarning to the <html> tag is necessary to silence these expected mismatches.
+// [Cadence Suggestion] Missing suppressHydrationWarning on <html> tag risks hydration mismatch warnings when client components modify root attributes.
+// Why: Components like CustomCursor and OverlayManager likely manipulate document classes or attributes on the client side. Without suppressHydrationWarning, React may throw hydration mismatch errors during Next.js SSR/hydration if the server-rendered HTML differs from client state.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
