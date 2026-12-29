@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing suppressHydrationWarning on html tag
-// Why: Client components like CustomCursor may manipulate root attributes/classes, causing hydration mismatch warnings without suppressHydrationWarning on the html tag.
+// [Cadence Suggestion] No static bugs found in src/app/layout.tsx
+// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
