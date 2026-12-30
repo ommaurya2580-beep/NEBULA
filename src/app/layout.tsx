@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Removed accessibility violations in viewport export by allowing user scaling and pinch-zoom as required by WCAG 1.4.4.
-// Why: The current viewport configuration explicitly disables user scaling (`userScalable: false`) and caps the maximum scale at 1 (`maximumScale: 1`). This prevents users with visual impairments from resizing the text, which is a direct violation of WCAG 2.1 Level AA requirements. Allowing users to zoom is essential for accessibility.
+// [Cadence Suggestion] No static bugs found in src/app/layout.tsx
+// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
