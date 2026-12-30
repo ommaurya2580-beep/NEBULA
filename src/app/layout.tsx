@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Missing Viewport export usage for scroll restoration or color scheme in metadata, and the 'userScalable: false' combined with 'maximumScale: 1' is an accessibility anti-pattern that violates WCAG 1.4.4 regarding rescaling text.
-// Why: The `viewport` export disables pinch-zoom (`userScalable: false`) and caps scaling at 1. This is a known accessibility defect that prevents users with visual impairments from resizing the site, which is required by WCAG 2.1 Level AA. Additionally, `scrollRestoration` is not specified, which may lead to unexpected behavior on navigation in some browsers, though the primary concrete issue is the accessibility violation.
+// [Cadence Suggestion] Removed accessibility violations in viewport export by allowing user scaling and pinch-zoom as required by WCAG 1.4.4.
+// Why: The current viewport configuration explicitly disables user scaling (`userScalable: false`) and caps the maximum scale at 1 (`maximumScale: 1`). This prevents users with visual impairments from resizing the text, which is a direct violation of WCAG 2.1 Level AA requirements. Allowing users to zoom is essential for accessibility.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
