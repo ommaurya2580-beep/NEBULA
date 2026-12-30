@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Redundant JSDoc type declaration in TypeScript file
-// Why: The file is a TypeScript module (.ts) where the variable `nextConfig` is explicitly typed as `NextConfig`. The JSDoc annotation `@type {import('next').NextConfig}` is redundant, violates linter rules for TypeScript files, and creates a risk of type divergence if the JSDoc is updated without the explicit type annotation, or vice versa.
+// [Cadence Suggestion] Remove redundant JSDoc type annotation from TypeScript configuration file
+// Why: The file is a TypeScript module (.ts) and the variable `nextConfig` is already explicitly typed as `NextConfig`. The JSDoc annotation is redundant, violates typical TypeScript linter rules, and risks type divergence.
 import type { NextConfig } from "next";
 
 /**
