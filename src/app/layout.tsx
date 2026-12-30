@@ -1,5 +1,5 @@
-// [Cadence Suggestion] No static bugs found in src/app/layout.tsx
-// Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes.
+// [Cadence Suggestion] Missing Viewport export usage for scroll restoration or color scheme in metadata, and the 'userScalable: false' combined with 'maximumScale: 1' is an accessibility anti-pattern that violates WCAG 1.4.4 regarding rescaling text.
+// Why: The `viewport` export disables pinch-zoom (`userScalable: false`) and caps scaling at 1. This is a known accessibility defect that prevents users with visual impairments from resizing the site, which is required by WCAG 2.1 Level AA. Additionally, `scrollRestoration` is not specified, which may lead to unexpected behavior on navigation in some browsers, though the primary concrete issue is the accessibility violation.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
