@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Removed redundant JSDoc @type annotation
-// Why: In a TypeScript file (.ts), using a JSDoc `@type` annotation is redundant when the variable already has an explicit TypeScript type annotation (`const nextConfig: NextConfig`). This violates DRY principles and creates a risk of type divergence if one annotation is updated but not the other.
+// [Cadence Suggestion] Remove redundant JSDoc annotation for TypeScript variable
+// Why: The variable `nextConfig` already has an explicit TypeScript type annotation (`: NextConfig`). The accompanying JSDoc comment `@type {import('next').NextConfig}` is redundant, creates maintenance overhead, and risks type divergence if one annotation is updated and the other is not. TypeScript files do not require JSDoc type annotations for variables that have explicit type annotations.
 import type { NextConfig } from "next";
 
 /**
