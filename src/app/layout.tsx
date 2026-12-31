@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Hydration mismatch risk due to rendering client-only components (CanvasWrapper, CustomCursor, etc.) directly in the Server Component root layout.
-// Why: In Next.js App Router, `layout.tsx` is a Server Component by default. Rendering components that rely on browser APIs (window, document) or React state (useState, useEffect) like `CustomCursor` and `CanvasWrapper` directly in the server component tree can lead to hydration errors or runtime failures because these APIs are not available during Server-Side Rendering (SSR). These components should be wrapped in a dedicated Client Component boundary to ensure they only initialize on the client side after hydration.
+// [Cadence Suggestion] Fix hydration mismatch risk by wrapping client-only components in a dedicated client boundary.
+// Why: Next.js App Router root layout is a Server Component by default. Rendering client-heavy components like CanvasWrapper, CustomCursor, OverlayManager, and DebugPanel directly inside the server layout can cause hydration mismatches and runtime errors due to missing browser APIs during SSR.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
