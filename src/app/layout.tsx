@@ -1,5 +1,5 @@
-// [Cadence Suggestion] Hydration mismatch risk in RootLayout
-// Why: Server‐side RootLayout imports client‐heavy components (CanvasWrapper, OverlayManager, CustomCursor, DebugPanel). These rely on browser APIs and should not be rendered during SSR, leading to hydration errors and runtime crashes.
+// [Cadence Suggestion] Hydration mismatch due to client-only browser APIs in SSR layout
+// Why: The RootLayout directly imports and renders client-heavy components (CanvasWrapper, OverlayManager, CustomCursor, DebugPanel) that rely on browser APIs. This causes hydration errors and runtime crashes during server-side rendering because these components are not safe to render on the server without proper dynamic imports or client-side guards.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
