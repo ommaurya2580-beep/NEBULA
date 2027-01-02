@@ -1,5 +1,5 @@
-// [Cadence Suggestion] The RootLayout directly imports and renders browser-dependent components (CanvasWrapper, OverlayManager, CustomCursor, DebugPanel) without SSR protection, causing 'window is not defined' errors during server-side rendering.
-// Why: Next.js executes the layout file on the server. Components like CanvasWrapper and CustomCursor rely on browser APIs (window, document, mouse events) which do not exist in the Node.js environment. Using static imports forces these modules to load on the server, leading to immediate crashes or hydration mismatches. These components must be loaded dynamically with `ssr: false` to ensure they only initialize in the browser.
+// [Cadence Suggestion] Browser-dependent React components (CanvasWrapper, OverlayManager, CustomCursor, DebugPanel) are statically imported in a Next.js App Router root layout, causing Server-Side Rendering (SSR) crashes due to access of undefined 'window' or 'document' objects.
+// Why: Next.js executes layout files on the server. The imported components rely on browser APIs unavailable in Node.js. Static imports force server-side evaluation and execution of this browser-only code, resulting in 'window is not defined' errors. These components must be dynamically imported with the `ssr: false` option and wrapped in a client component to ensure they render only on the client side after hydration.
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CanvasWrapper } from "../components/canvas/CanvasWrapper";
